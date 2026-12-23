@@ -1,0 +1,28 @@
+﻿# Software-Denylist.txt: списък с неразрешен софтуер за ADComputerHealth (при -Inventory или -FindSoftware).
+# Редактирайте го според политиката на вашата организация: например AnyDesk и TeamViewer може да са разрешени при вас.
+# По един запис на ред: част от името на програмата, без значение от главни и малки букви; * е заместител.
+# Всичко след # е бележка. Без този файл разделът "Неразрешен софтуер" не се показва.
+#
+# Software-Denylist.txt: software that is not allowed, for ADComputerHealth (with -Inventory or -FindSoftware).
+# Edit it to match the policy of your organization: for example, AnyDesk and TeamViewer may be allowed for you.
+# One entry per line: a part of the program name, case does not matter; * is a wildcard.
+# Everything after # is a note. Without this file the section "Software that is not allowed" is not shown.
+
+# Remote access
+Ammyy
+AnyDesk
+TeamViewer
+Remote Utilities
+
+# Optimizers, cleaners, driver updaters
+IObit
+Driver Booster
+Advanced SystemCare
+Revo Uninstaller
+CCleaner
+Reimage
+
+# Torrent clients and VPN
+uTorrent
+BitTorrent
+Bright VPN

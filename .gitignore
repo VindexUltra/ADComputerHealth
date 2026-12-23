@@ -1,0 +1,13 @@
+# Reports and logs hold names and addresses of real computers: never commit them.
+Reports/
+Logs/
+*.csv
+*.html
+*.log
+Verify_*.ps1
+
+# Local files
+*.zip
+*.bak
+*.tmp
+*.tmp.json

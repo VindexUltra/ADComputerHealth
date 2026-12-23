@@ -1,0 +1,745 @@
+{
+  "description": "Ready results for -MockData. Ages are relative to the run time. LastSuccessId is the ID of the newest GroupPolicy event; only IDs in GpoSuccessEventIds count as a success, as in the real remote filter. Expected and ExpectedDetails are read only by tests\\Test-MockData.ps1. All names and addresses are fictional.",
+  "ScriptHost": { "Name": "M-SCRIPTHOST", "Ips": ["10.0.0.250"] },
+  "TombstoneLifetime": null,
+  "UserMaxPwdAgeDays": 180,
+  "computers": [
+    {
+      "Name": "M-SRV-UPTIME", "Expected": "OK", "ExpectedDetails": "No restart for 500 days (updates are probably missing)", "ExpectedUptimeDays": 500,
+      "DNSHostName": "m-srv-uptime.mock.invalid", "OperatingSystem": "Windows Server 2019 Standard",
+      "DistinguishedName": "CN=M-SRV-UPTIME,OU=Servers,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.252"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SRV-UPTIME", "BootMinutes": 720000, "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": 0.1 } }
+    },
+    {
+      "Name": "M-SRV-UPTIME-B", "Expected": "OK", "ExpectedDetails": "No restart for 100 days (updates are probably missing)", "ExpectedUptimeDays": 100,
+      "DNSHostName": "m-srv-uptime-b.mock.invalid", "OperatingSystem": "Windows Server 2022 Standard",
+      "DistinguishedName": "CN=M-SRV-UPTIME-B,OU=Servers,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 3, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.249"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SRV-UPTIME-B", "BootMinutes": 144000, "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.1 } }
+    },
+    {
+      "Name": "M-GPO-IGNORED", "Expected": "OK", "ExpectedDetails": "GroupPolicy warnings in the last 24 h: 1", "ExpectedConfidence": "Confirmed",
+      "Note": "1.2.2: Software Installation 6035 (deferred) and 6016 (completed) are in GpoIgnoredEventIds: not counted at any level, also not the 6016 with error level after the last success. Only the 1085 warning counts.",
+      "DNSHostName": "m-gpo-ignored.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-IGNORED,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.70"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-IGNORED", "LastSuccessId": 8006, "LastSuccessHoursAgo": 3, "Events": [{ "HoursAgo": 2, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)" }, { "HoursAgo": 2, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)" }, { "HoursAgo": 1, "Level": 3, "Id": 6016, "Message": "Software Installation completed" }, { "HoursAgo": 1, "Level": 2, "Id": 6016, "Message": "Software Installation completed" }, { "HoursAgo": 1, "Level": 3, "Id": 1085, "Message": "Warning that still counts" }], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.2 } }
+    },
+    {
+      "Name": "M-SRV-FRESH", "Expected": "OK", "ExpectedUptimeDays": 2,
+      "DNSHostName": "m-srv-fresh.mock.invalid", "OperatingSystem": "Windows Server 2022 Standard",
+      "DistinguishedName": "CN=M-SRV-FRESH,OU=Servers,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.253"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SRV-FRESH", "BootMinutes": 3000, "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": 0.1 } }
+    },
+    {
+      "Name": "M-SCRIPTHOST", "Expected": "EXCLUDED",
+      "DNSHostName": "m-scripthost.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SCRIPTHOST,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.250"], "Ping": true, "Port": true }
+    },
+    {
+      "Name": "M-SCRIPTHOST-OLD", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "IP 10.0.0.250 is the machine running the script (M-SCRIPTHOST)", "ExpectedConfidence": "Confirmed", "ExpectedCleanup": false,
+      "DNSHostName": "m-scripthost-old.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-SCRIPTHOST-OLD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 120, "LastLogonDaysAgo": 100, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.250"], "Ping": true, "Port": true }
+    },
+    {
+      "Name": "M-DEAD-OTHER", "Expected": "DEAD", "ExpectedDetails": "IP 10.0.0.251 is m-newpc (RDP certificate)", "ExpectedConfidence": "Confirmed", "ExpectedCleanup": false,
+      "DNSHostName": "m-dead-other.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DEAD-OTHER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 300, "LastLogonDaysAgo": 300, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.251"], "Ping": true, "Port": true },
+      "Rdp": [ { "Ip": "10.0.0.251", "Subject": "CN=m-newpc.mock.invalid" } ]
+    },
+    {
+      "Name": "M-OK", "Expected": "OK", "ExpectedUptimeDays": 100, "ExpectedDetails": "SPN host/m-ok.mock.invalid is also on M-RODC", "ExpectedConfidence": "Confirmed", "ExpectedVerifiedBy": "WinRM", "ExpectedGpoDC": "DC01", "ExpectedSecureChannelDC": "DC01",
+      "DNSHostName": "m-ok.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-OK,OU=Офис1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 2, "WhenCreatedDaysAgo": 400,
+      "Spn": ["HOST/m-ok.mock.invalid", "HOST/M-OK"],
+      "Network": { "Resolved": true, "Ips": ["10.0.0.1"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-OK", "GpoDc": "\\DC01.mock.invalid", "BootMinutes": 144000, "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-SECURE-BROKEN", "Expected": "SECURE_CHANNEL_BROKEN", "ExpectedConfidence": "Unverified", "ExpectedDetails": "Secure channel: nltest status 0x6fb, exit 1",
+      "DNSHostName": "m-secure-broken.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SECURE-BROKEN,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 2, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.23"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SECURE-BROKEN", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 1, "Output": ["Flags: 0", "Trusted DC Name", "Trusted DC Connection Status Status = 1787 0x6fb ERROR_NO_TRUST_SAM_ACCOUNT", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-SECURE-OLDPWD", "Expected": "NO_AD_CONTACT_ONLINE", "ExpectedDetails": "Secure channel: nltest status 0x6fb, exit 1",  "ExpectedConfidence": "Unverified",
+      "DNSHostName": "m-secure-oldpwd.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SECURE-OLDPWD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 50, "LastLogonDaysAgo": 2, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.24"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SECURE-OLDPWD", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 1, "Output": ["Flags: 0", "Trusted DC Name", "Trusted DC Connection Status Status = 1787 0x6fb ERROR_NO_TRUST_SAM_ACCOUNT", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-SECURE-WRONGHOST", "Expected": "DNS_MISMATCH", "ExpectedDetails": "Answers as M-OTHER",
+      "DNSHostName": "m-secure-wronghost.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SECURE-WRONGHOST,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 2, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.25"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-OTHER", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 1, "Output": ["Flags: 0", "Trusted DC Name", "Trusted DC Connection Status Status = 1787 0x6fb ERROR_NO_TRUST_SAM_ACCOUNT", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-DEAD", "Expected": "DEAD", "ExpectedDetails": "No logon for 400 days",
+      "DNSHostName": "m-dead.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DEAD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 900,
+      "Description": "=Стар лаптоп, стая 12",
+      "Network": { "Resolved": true, "Ips": ["10.0.0.240"], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-DEAD-ALIVE", "Expected": "NO_AD_CONTACT_ONLINE", "ExpectedDetails": "RDP confirms: IP 10.0.0.241 is the machine itself", "ExpectedConfidence": "Likely", "ExpectedVerifiedBy": "RDP", "ExpectedCleanup": false,
+      "DNSHostName": "m-dead-alive.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DEAD-ALIVE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.241"], "Ping": true, "Port": false },
+      "Rdp": [ { "Ip": "10.0.0.241", "Subject": "CN=M-DEAD-ALIVE.mock.invalid" } ]
+    },
+    {
+      "Name": "M-DEAD-PING", "Expected": "DEAD", "ExpectedDetails": "Answers on the network (ping): not a cleanup candidate", "ExpectedConfidence": "Unverified", "ExpectedCleanup": false,
+      "DNSHostName": "m-dead-ping.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DEAD-PING,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 300, "LastLogonDaysAgo": 300, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.242"], "Ping": true, "Port": false },
+      "Rdp": [ { "Ip": "10.0.0.242", "Connected": false, "Error": "connect timeout" } ]
+    },
+    {
+      "Name": "PC-007", "Expected": "OK", "ExpectedDetails": "WinRM port answered on the second try", "ExpectedConfidence": "Confirmed", "ExpectedSecureChannelDC": "DC02",
+      "DNSHostName": "PC-007.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=PC-007,OU=Office97,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.243"], "Ping": true, "Port": true, "PortRetried": true, "PortRescued": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "PC-007", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC02.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.2 } }
+    },
+    {
+      "Name": "M-NOWINRM-RETRY", "Expected": "NO_WINRM", "ExpectedDetails": "responds to ping, WinRM port is closed",
+      "DNSHostName": "m-nowinrm-retry.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-NOWINRM-RETRY,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.244"], "Ping": true, "Port": false, "PortRetried": true }
+    },
+    {
+      "Name": "M-CLEAN-90", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "Machine password is 90 days old",
+      "DNSHostName": "m-clean-90.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-CLEAN-90,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 90, "LastLogonDaysAgo": 95, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.90"], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-CLEAN-91", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "Machine password is 91 days old",
+      "DNSHostName": "m-clean-91.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-CLEAN-91,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 91, "LastLogonDaysAgo": 95, "WhenCreatedDaysAgo": 900,
+      "Description": "Склад",
+      "Network": { "Resolved": true, "Ips": ["10.0.0.91"], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-ADC-ONLINE-1", "Expected": "NO_AD_CONTACT_UNVERIFIED", "ExpectedDetails": "not confirmed that IP 10.0.0.3 is this machine", "ExpectedConfidence": "Unverified",
+      "DNSHostName": "m-adc-online-1.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-ADC-ONLINE-1,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 50, "LastLogonDaysAgo": 40, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.3"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "The trust relationship between this workstation and the primary domain failed." },
+      "Ptr": ["m-adc-online-1.mock.invalid"]
+    },
+    {
+      "Name": "M-ADC-ONLINE-2", "Expected": "NO_AD_CONTACT_UNVERIFIED", "ExpectedDetails": "WinRM port is closed", "ExpectedConfidence": "Unverified",
+      "DNSHostName": "m-adc-online-2.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-ADC-ONLINE-2,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 50, "LastLogonDaysAgo": 40, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.4"], "Ping": true, "Port": false }
+    },
+    {
+      "Name": "M-ADC-OFFLINE-1", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "no ping",
+      "DNSHostName": "m-adc-offline-1.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-ADC-OFFLINE-1,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 60, "LastLogonDaysAgo": 50, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.5"], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-ADC-OFFLINE-2", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "not resolved in DNS",
+      "DNSHostName": "m-adc-offline-2.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-ADC-OFFLINE-2,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 60, "LastLogonDaysAgo": 50, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": false, "DnsError": "not resolved in DNS", "Ips": [], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-NODNS", "Expected": "NO_DNS", "ExpectedDetails": "not resolved in DNS",
+      "DNSHostName": "m-nodns.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NODNS,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": false, "DnsError": "not resolved in DNS", "Ips": [], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-OFFLINE", "Expected": "OFFLINE", "ExpectedDetails": "no ping",
+      "DNSHostName": "m-offline.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-OFFLINE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.8"], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-NOWINRM", "Expected": "NO_WINRM", "ExpectedDetails": "WinRM port is closed",
+      "DNSHostName": "m-nowinrm.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NOWINRM,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.9"], "Ping": true, "Port": false }
+    },
+    {
+      "Name": "M-ACCESS", "Expected": "ACCESS_ERROR", "ExpectedDetails": "Access is denied",
+      "DNSHostName": "m-access.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-ACCESS,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.10"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server failed: Access is denied.", "ErrorCode": 5 },
+      "Ptr": ["m-access.mock.invalid"]
+    },
+    {
+      "Name": "M-FORMULA", "Expected": "ACCESS_ERROR", "ExpectedDetails": "=HYPERLINK",
+      "DNSHostName": "m-formula.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-FORMULA,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.22"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "=HYPERLINK(\"http://mock.invalid\")" },
+      "Ptr": ["m-formula.mock.invalid"]
+    },
+    {
+      "Name": "M-TIMEOUT", "Expected": "ACCESS_ERROR", "ExpectedDetailsExact": "timeout: did not finish within 300 sec on the second try either; RDP check returned no result; RPC/SMB answer (TCP 135, 445 open), WinRM service: Running, Automatic",
+      "DNSHostName": "m-timeout.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-TIMEOUT,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.11"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Timeout" },
+      "Rpc": { "Rpc": true, "Smb": true, "Service": "Running, Automatic" },
+      "Ptr": ["other.mock.invalid"]
+    },
+    {
+      "Name": "M-MISMATCH-HOST", "Expected": "DNS_MISMATCH", "ExpectedDetails": "Answers as M-OTHER",
+      "DNSHostName": "m-mismatch-host.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-MISMATCH-HOST,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.12"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-OTHER", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.2 } }
+    },
+    {
+      "Name": "M-MISMATCH-PTR", "Expected": "DNS_MISMATCH", "ExpectedDetails": "PTR points to m-someone-else",
+      "DNSHostName": "m-mismatch-ptr.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-MISMATCH-PTR,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.13"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server failed: Access is denied." },
+      "Ptr": ["m-someone-else.mock.invalid"]
+    },
+    {
+      "Name": "M-SKEW", "Expected": "TIME_SKEW", "ExpectedDetails": "Clock offset",
+      "DNSHostName": "m-skew.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SKEW,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.14"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SKEW", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": -412.5 } }
+    },
+    {
+      "Name": "M-SKEW-WARN", "Expected": "OK", "ExpectedDetails": "Clock offset 150",
+      "DNSHostName": "m-skew-warn.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SKEW-WARN,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.15"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SKEW-WARN", "LastSuccessId": 8004, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 150 } }
+    },
+    {
+      "Name": "M-STALE", "Expected": "GPO_STALE",
+      "DNSHostName": "m-stale.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-STALE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.16"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-STALE", "LastSuccessId": 8006, "LastSuccessHoursAgo": 30, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.1 } }
+    },
+    {
+      "Name": "M-GPO-JUSTWOKE", "Expected": "OK", "ExpectedDetails": "woke up 40 min ago, under GpoGraceMinutes (120): not GPO_STALE",
+      "DNSHostName": "m-gpo-justwoke.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-JUSTWOKE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.92"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-JUSTWOKE", "LastSuccessId": 8006, "LastSuccessHoursAgo": 30, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": 0.1, "AwakeMinutes": 40, "AwakeSource": "wake" } }
+    },
+    {
+      "Name": "M-GPO-JUSTBOOT", "Expected": "OK", "ExpectedDetails": "started 15 min ago, under GpoGraceMinutes (120): not GPO_STALE",
+      "DNSHostName": "m-gpo-justboot.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-JUSTBOOT,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.93"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-JUSTBOOT", "LastSuccessId": 8006, "LastSuccessHoursAgo": 50, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": 0.1, "AwakeMinutes": 15, "AwakeSource": "boot" } }
+    },
+    {
+      "Name": "M-GPO-AWAKE-LONG", "Expected": "GPO_STALE", "ExpectedDetails": "woke up 300 min ago",
+      "DNSHostName": "m-gpo-awake-long.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-AWAKE-LONG,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.94"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-AWAKE-LONG", "LastSuccessId": 8006, "LastSuccessHoursAgo": 30, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": 0.1, "AwakeMinutes": 300, "AwakeSource": "wake" } }
+    },
+    {
+      "Name": "VCSA-01", "Expected": "EXCLUDED",
+      "DNSHostName": "vcsa-01.mock.invalid", "OperatingSystem": "VMware Photon OS",
+      "DistinguishedName": "CN=VCSA-01,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400
+    },
+    {
+      "Name": "M-ERR-AFTER", "Expected": "GPO_ERROR", "ExpectedUptimeDays": 5,
+      "DNSHostName": "m-err-after.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-ERR-AFTER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.17"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-ERR-AFTER", "BootMinutes": 7200, "LastSuccessId": 8006, "LastSuccessHoursAgo": 3, "Events": [
+        { "HoursAgo": 1, "Level": 2, "Id": 1058, "Message": "=cmd|calc <script>alert(1)</script> & грешка" }
+      ], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.3 } }
+    },
+    {
+      "Name": "M-CRITICAL-AFTER", "Expected": "GPO_ERROR",
+      "DNSHostName": "m-critical-after.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-CRITICAL-AFTER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.18"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-CRITICAL-AFTER", "LastSuccessId": 8006, "LastSuccessHoursAgo": 3, "Events": [
+        { "HoursAgo": 1, "Level": 1, "Id": 7000, "Message": "Critical event after the last success" }
+      ], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.3 } }
+    },
+    {
+      "Name": "M-ERR-BEFORE", "Expected": "OK", "ExpectedDetails": "Older GroupPolicy errors in the last 24 h: 2",
+      "DNSHostName": "m-err-before.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-ERR-BEFORE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.19"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-ERR-BEFORE", "LastSuccessId": 8006, "LastSuccessHoursAgo": 2, "Events": [
+        { "HoursAgo": 3, "Level": 2, "Id": 1058, "Message": "Error before the last success" },
+        { "HoursAgo": 5, "Level": 2, "Id": 1030, "Message": "Another error before the last success" }
+      ], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.3 } }
+    },
+    {
+      "Name": "M-WARN-AFTER", "Expected": "OK", "ExpectedDetails": "GroupPolicy warnings in the last 24 h: 1",
+      "DNSHostName": "m-warn-after.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-WARN-AFTER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.20"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-WARN-AFTER", "LastSuccessId": 8006, "LastSuccessHoursAgo": 2, "Events": [
+        { "HoursAgo": 1, "Level": 3, "Id": 1085, "Message": "Warning after the last success" }
+      ], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.3 } }
+    },
+    {
+      "Name": "M-NOLOGON-NEW", "Expected": "OK", "ExpectedDetails": "LastLogonDate is empty",
+      "DNSHostName": "m-nologon-new.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NOLOGON-NEW,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 3, "LastLogonDaysAgo": null, "WhenCreatedDaysAgo": 3,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.21"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-NOLOGON-NEW", "LastSuccessId": 8000, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.3 } }
+    },
+    {
+      "Name": "M-NOLOGON-OLD", "Expected": "DEAD", "ExpectedDetails": "LastLogonDate is empty",
+      "DNSHostName": "m-nologon-old.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-NOLOGON-OLD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 300, "LastLogonDaysAgo": null, "WhenCreatedDaysAgo": 300,
+      "Network": { "Resolved": false, "DnsError": "not resolved in DNS", "Ips": [], "Ping": false, "Port": false }
+    },
+    {
+      "Name": "M-GPO-OTHER-ID", "Expected": "GPO_STALE", "ExpectedDetails": "No successful computer GPO event",
+      "DNSHostName": "m-gpo-other-id.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-OTHER-ID,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.26"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-OTHER-ID", "LastSuccessId": 8001, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.2 } }
+    },
+    {
+      "Name": "M-WINRM-1", "Expected": "ACCESS_ERROR", "ExpectedDetails": "WinRM cannot complete the operation",
+      "DNSHostName": "m-winrm-1.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-WINRM-1,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.27"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-winrm-1.mock.invalid failed with the following error message : WinRM cannot complete the operation.", "ErrorCode": -2144108250 },
+      "Ptr": ["m-winrm-1.mock.invalid"]
+    },
+    {
+      "Name": "M-WINRM-2", "Expected": "ACCESS_ERROR", "ExpectedDetails": "WinRM cannot complete the operation",
+      "DNSHostName": "m-winrm-2.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-WINRM-2,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.28"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-winrm-2.mock.invalid failed with the following error message : WinRM cannot complete the operation." },
+      "Ptr": ["m-winrm-2.mock.invalid"]
+    },
+    {
+      "Name": "M-NLTEST-BG", "Expected": "OK", "ExpectedDetails": "Secure channel DC: DC02.mock.invalid",
+      "DNSHostName": "m-nltest-bg.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NLTEST-BG,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.29"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-NLTEST-BG", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 0, "Output": ["Флагове: b0 HAS_IP  HAS_TIMESERV", "Име на доверения DC \\\\DC02.mock.invalid", "Състояние на връзката с доверения DC Състояние = 0 0x0 NERR_Success", "Командата завърши успешно"] } } }
+    },
+    {
+      "Name": "M-NLTEST-NORUN", "Expected": "OK", "ExpectedDetails": "Secure channel check: nltest.exe not found",
+      "DNSHostName": "m-nltest-norun.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NLTEST-NORUN,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.30"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-NLTEST-NORUN", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "Error": "nltest.exe not found" } } }
+    },
+    {
+      "Name": "M-NLTEST-UNREADABLE", "Expected": "OK", "ExpectedDetails": "Secure channel check: nltest output not readable, exit 0",
+      "DNSHostName": "m-nltest-unreadable.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NLTEST-UNREADABLE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.31"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-NLTEST-UNREADABLE", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 0, "Output": ["unexpected text without a status line"] } } }
+    },
+    {
+      "Name": "M-NLTEST-EXIT", "Expected": "OK", "ExpectedDetails": "Secure channel check: nltest exit 5 with status 0x0, DC DC01.mock.invalid",
+      "DNSHostName": "m-nltest-exit.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NLTEST-EXIT,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.32"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-NLTEST-EXIT", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 5, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] } } }
+    },
+    {
+      "Name": "M-NLTEST-NODC", "Expected": "GPO_STALE", "ExpectedDetails": "Secure channel check: nltest status 0x51f, exit 1",
+      "DNSHostName": "m-nltest-nodc.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NLTEST-NODC,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.33"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-NLTEST-NODC", "LastSuccessId": 8006, "LastSuccessHoursAgo": 30, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 1, "Output": ["Flags: 0", "Trusted DC Name", "Trusted DC Connection Status Status = 1311 0x51f ERROR_NO_LOGON_SERVERS", "The command completed successfully"] } } }
+    },
+    {
+      "Name": "M-DUPIP-OWNER", "Expected": "OK", "ExpectedDetails": "IP 10.0.0.40 is also in DNS for M-DUPIP-STALE",
+      "DNSHostName": "m-dupip-owner.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-DUPIP-OWNER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.40"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-DUPIP-OWNER", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] } } }
+    },
+    {
+      "Name": "M-DUPIP-STALE", "Expected": "DNS_MISMATCH", "ExpectedDetails": "IP 10.0.0.40 answers as M-DUPIP-OWNER, which is also in DNS for this address",
+      "DNSHostName": "m-dupip-stale.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DUPIP-STALE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.40"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-dupip-stale.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Ptr": ["m-dupip-stale.mock.invalid"]
+    },
+    {
+      "Name": "M-DUPIP-OLDPWD", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "stale DNS: IP 10.0.0.46 answers as M-DUPIP-OWNER2",
+      "DNSHostName": "m-dupip-oldpwd.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DUPIP-OLDPWD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 60, "LastLogonDaysAgo": 50, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.46"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-dupip-oldpwd.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Ptr": ["m-dupip-oldpwd.mock.invalid"]
+    },
+    {
+      "Name": "M-DUPIP-OWNER2", "Expected": "OK", "ExpectedDetails": "IP 10.0.0.46 is also in DNS for M-DUPIP-OLDPWD",
+      "DNSHostName": "m-dupip-owner2.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-DUPIP-OWNER2,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.46"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-DUPIP-OWNER2", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] } } }
+    },
+    {
+      "Name": "M-DUPIP-A", "Expected": "ACCESS_ERROR", "ExpectedDetails": "IP 10.0.0.41 is also in DNS for M-DUPIP-B",
+      "DNSHostName": "m-dupip-a.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DUPIP-A,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.41"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-dupip-a.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Ptr": ["m-dupip-a.mock.invalid"]
+    },
+    {
+      "Name": "M-DUPIP-B", "Expected": "ACCESS_ERROR", "ExpectedDetails": "IP 10.0.0.41 is also in DNS for M-DUPIP-A",
+      "DNSHostName": "m-dupip-b.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DUPIP-B,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.41"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-dupip-b.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Ptr": ["m-dupip-b.mock.invalid"]
+    },
+    {
+      "Name": "M-DUPIP-MULTI", "Expected": "ACCESS_ERROR", "ExpectedDetails": "IP 10.0.0.42 is also in DNS for M-DUPIP-MULTI-OWNER",
+      "DNSHostName": "m-dupip-multi.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DUPIP-MULTI,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.42", "10.0.0.43"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-dupip-multi.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Ptr": ["m-dupip-multi.mock.invalid"]
+    },
+    {
+      "Name": "M-DUPIP-MULTI-OWNER", "Expected": "OK",
+      "DNSHostName": "m-dupip-multi-owner.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-DUPIP-MULTI-OWNER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.42"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-DUPIP-MULTI-OWNER", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] } } }
+    },
+    {
+      "Name": "M-SPN-A", "Expected": "ACCESS_ERROR", "ExpectedDetails": "SPN host/m-spn-a.mock.invalid is also on M-SPN-B",
+      "DNSHostName": "m-spn-a.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-SPN-A,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Spn": ["HOST/m-spn-a.mock.invalid", "HOST/M-SPN-A", "RestrictedKrbHost/m-spn-a.mock.invalid"],
+      "Network": { "Resolved": true, "Ips": ["10.0.0.44"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-spn-a.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Ptr": ["m-spn-a.mock.invalid"]
+    },
+    {
+      "Name": "M-SPN-B", "Expected": "OK", "ExpectedDetails": "SPN host/m-spn-a.mock.invalid is also on M-SPN-A",
+      "DNSHostName": "m-spn-b.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-SPN-B,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Spn": ["HOST/m-spn-b.mock.invalid", "HTTP/m-spn-a.mock.invalid:5985", "host/M-SPN-A.mock.invalid"],
+      "Network": { "Resolved": true, "Ips": ["10.0.0.45"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-SPN-B", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "OffsetSec": 0.2,
+        "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] } } }
+    },
+    {
+      "Name": "M-DC", "Expected": "EXCLUDED",
+      "DNSHostName": "m-dc.mock.invalid", "OperatingSystem": "Windows Server 2022",
+      "DistinguishedName": "CN=M-DC,OU=Servers,DC=mock,DC=invalid", "PrimaryGroupID": 516, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 900
+    },
+    {
+      "Name": "M-RODC", "Expected": "EXCLUDED",
+      "DNSHostName": "m-rodc.mock.invalid", "OperatingSystem": "Windows Server 2022",
+      "DistinguishedName": "CN=M-RODC,OU=Servers,DC=mock,DC=invalid", "PrimaryGroupID": 521, "Enabled": true,
+      "Spn": ["HOST/m-rodc.mock.invalid", "HOST/m-ok.mock.invalid"],
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 900
+    },
+    {
+      "Name": "M-DISABLED-OU", "Expected": "EXCLUDED",
+      "DNSHostName": "m-disabled-ou.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-DISABLED-OU,OU=Disabled Computers,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 900
+    },
+    {
+      "Name": "PC-009", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "IP 10.20.9.21 is PC-008 (RDP certificate)", "ExpectedConfidence": "Confirmed",
+      "Note": "A field case: old password, stale A record, Kerberos 0x80090322, the RDP certificate on the address says PC-008.",
+      "DNSHostName": "PC-009.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=PC-009,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 60, "LastLogonDaysAgo": 50, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.20.9.21"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server PC-009.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred." },
+      "Rdp": [ { "Ip": "10.20.9.21", "Subject": "CN=PC-008.mock.invalid" } ],
+      "Ptr": ["PC-008.mock.invalid"]
+    },
+    {
+      "Name": "PC-008", "Expected": "ACCESS_ERROR", "ExpectedDetails": "RDP confirms: IP 10.20.9.21 is the machine itself", "ExpectedConfidence": "Confirmed", "ExpectedVerifiedBy": "RDP",
+      "DNSHostName": "PC-008.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=PC-008,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.20.9.21"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server PC-008.mock.invalid failed with the following error message : WinRM cannot complete the operation.", "ErrorCode": -2144108250 },
+      "Rdp": [ { "Ip": "10.20.9.21", "Subject": "CN=PC-008.mock.invalid" } ],
+      "Ptr": ["PC-008.mock.invalid"]
+    },
+    {
+      "Name": "M-RDP-ADC-SELF", "Expected": "NO_AD_CONTACT_ONLINE", "ExpectedDetails": "RDP confirms: IP 10.0.0.61 is the machine itself", "ExpectedConfidence": "Likely", "ExpectedVerifiedBy": "RDP",
+      "DNSHostName": "m-rdp-adc-self.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-RDP-ADC-SELF,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 50, "LastLogonDaysAgo": 40, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.61"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "The trust relationship between this workstation and the primary domain failed." },
+      "Rdp": [ { "Ip": "10.0.0.61", "Subject": "CN=m-rdp-adc-self.mock.invalid" } ]
+    },
+    {
+      "Name": "M-RDP-OTHER", "Expected": "DNS_MISMATCH", "ExpectedDetails": "IP 10.0.0.62 is m-someone (RDP certificate)", "ExpectedConfidence": "Likely",
+      "DNSHostName": "m-rdp-other.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-RDP-OTHER,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.62"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server failed: Access is denied.", "ErrorCode": 5 },
+      "Rdp": [ { "Ip": "10.0.0.62", "Subject": "CN=m-someone.mock.invalid" } ],
+      "Ptr": ["m-rdp-other.mock.invalid"]
+    },
+    {
+      "Name": "M-RDP-NOWINRM-SELF", "Expected": "NO_WINRM", "ExpectedDetails": "RDP confirms: IP 10.0.0.63 is the machine itself", "ExpectedConfidence": "Confirmed", "ExpectedVerifiedBy": "RDP",
+      "DNSHostName": "m-rdp-nowinrm-self.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-RDP-NOWINRM-SELF,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.63"], "Ping": true, "Port": false },
+      "Rdp": [ { "Ip": "10.0.0.63", "Subject": "CN=M-RDP-NOWINRM-SELF.mock.invalid" } ]
+    },
+    {
+      "Name": "M-RDP-NOWINRM-NONE", "Expected": "NO_WINRM", "ExpectedDetails": "RDP on IP 10.0.0.64: no answer on port 3389", "ExpectedConfidence": "Likely",
+      "DNSHostName": "m-rdp-nowinrm-none.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-RDP-NOWINRM-NONE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.64"], "Ping": true, "Port": false },
+      "Rdp": [ { "Ip": "10.0.0.64", "Connected": false, "Error": "no answer" } ]
+    },
+    {
+      "Name": "M-WRONGHOST-OLDPWD", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedDetails": "Answers as M-ELSEWHERE", "ExpectedConfidence": "Confirmed",
+      "DNSHostName": "m-wronghost-oldpwd.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-WRONGHOST-OLDPWD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 60, "LastLogonDaysAgo": 50, "WhenCreatedDaysAgo": 900,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.65"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-ELSEWHERE", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-KRB-SKEW", "Expected": "TIME_SKEW", "ExpectedDetails": "[0x80090324] Connecting to remote server", "ExpectedConfidence": "Likely",
+      "Note": "1.2.2: the case of PC-015. Kerberos refused because of the clock. The PTR points elsewhere, but the PTR check must not run: the server decrypted the ticket, so it is this machine.",
+      "DNSHostName": "m-krb-skew.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-KRB-SKEW,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.71"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-krb-skew.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090324 occurred while using Kerberos authentication: There is a time and/or date difference between the client and server.", "ErrorCode": 1398 },
+      "Ptr": ["m-someone-else.mock.invalid"]
+    },
+    {
+      "Name": "M-KRB-SKEW-1398", "Expected": "TIME_SKEW", "ExpectedDetailsExact": "[1398] The time difference between the client and server is too large.", "ExpectedConfidence": "Likely",
+      "DNSHostName": "m-krb-skew-1398.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-KRB-SKEW-1398,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.72"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "The time difference between the client and server is too large.", "ErrorCode": 1398 },
+      "Ptr": ["m-krb-skew-1398.mock.invalid"]
+    },
+    {
+      "Name": "M-KRB-SKEW-OLDPWD", "Expected": "NO_AD_CONTACT_UNVERIFIED", "ExpectedDetails": "[0x80090324] Connecting to remote server", "ExpectedConfidence": "Unverified",
+      "Note": "1.2.2: Kerberos clock refusal with an old password. The NO_AD_CONTACT rule wins, and without WinRM or RDP confirmation it is NO_AD_CONTACT_UNVERIFIED.",
+      "DNSHostName": "m-krb-skew-oldpwd.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-KRB-SKEW-OLDPWD,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 60, "LastLogonDaysAgo": 58, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.73"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-krb-skew-oldpwd.mock.invalid failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090324 occurred while using Kerberos authentication: There is a time and/or date difference between the client and server." },
+      "Ptr": ["m-krb-skew-oldpwd.mock.invalid"]
+    },
+    {
+      "Name": "M-PS-BROKEN", "Expected": "ACCESS_ERROR", "ExpectedDetails": "[-2141974624] ", "ExpectedConfidence": "Likely",
+      "Note": "1.2.2: the case of PC-016. The message text is a sample; on the real machine it may differ.",
+      "DNSHostName": "m-ps-broken.mock.invalid", "OperatingSystem": "Windows 10 Pro",
+      "DistinguishedName": "CN=M-PS-BROKEN,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 10, "LastLogonDaysAgo": 8, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.0.74"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-ps-broken.mock.invalid failed with the following error message : InitialSessionState threw an exception.", "ErrorCode": -2141974624 },
+      "Ptr": ["m-ps-broken.mock.invalid"]
+    },
+    {
+      "Name": "M-WINRM-SLOW", "Expected": "OK", "ExpectedDetails": "WinRM slow: answered on the second try (OpenTimeout 120 sec)", "ExpectedConfidence": "Confirmed", "ExpectedVerifiedBy": "WinRM",
+      "DNSHostName": "m-winrm-slow.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-WINRM-SLOW,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.1"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server m-winrm-slow.mock.invalid failed with the following error message : WinRM cannot complete the operation.", "ErrorCode": -2144108250,
+        "Retry": { "Kind": "Data", "Data": { "Hostname": "M-WINRM-SLOW", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.4 } } },
+      "Ptr": ["m-winrm-slow.mock.invalid"]
+    },
+    {
+      "Name": "M-NOWINRM-SVC", "Expected": "NO_WINRM", "ExpectedDetails": "RPC/SMB answer (TCP 445 open), WinRM service: Running, Automatic",
+      "DNSHostName": "m-nowinrm-svc.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NOWINRM-SVC,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.2"], "Ping": true, "Port": false, "PortRetried": true },
+      "Rpc": { "Rpc": false, "Smb": true, "Service": "Running, Automatic" }
+    },
+    {
+      "Name": "M-NOWINRM-DARK", "Expected": "NO_WINRM", "ExpectedDetails": "no answer on RPC/SMB either (TCP 135 and 445 closed)",
+      "DNSHostName": "m-nowinrm-dark.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-NOWINRM-DARK,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.3"], "Ping": true, "Port": false, "PortRetried": true },
+      "Rpc": { "Rpc": false, "Smb": false }
+    },
+    {
+      "Name": "M-RETRY-STOPPED", "Expected": "ACCESS_ERROR", "ExpectedDetails": "RPC/SMB answer (TCP 135, 445 open), WinRM service: Stopped, Disabled",
+      "DNSHostName": "m-retry-stopped.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-RETRY-STOPPED,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.4"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Failed", "Message": "Connecting to remote server failed: Access is denied.", "ErrorCode": 5,
+        "Retry": { "Kind": "Failed", "Message": "Connecting to remote server failed: Access is denied.", "ErrorCode": 5 } },
+      "Rpc": { "Rpc": true, "Smb": true, "Service": "Stopped, Disabled" },
+      "Ptr": ["m-retry-stopped.mock.invalid"]
+    },
+    {
+      "Name": "M-RETRY-STAGE", "Expected": "ACCESS_ERROR", "ExpectedDetails": "RPC/SMB answer (TCP 445 open), WinRM service not read: Cannot open Service Control Manager on computer. Access is denied",
+      "DNSHostName": "m-retry-stage.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-RETRY-STAGE,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.5"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Timeout", "Retry": { "Kind": "Timeout", "TimeoutKind": "Stage" } },
+      "Rpc": { "Rpc": false, "Smb": true, "Service": "", "ServiceError": "Cannot open Service Control Manager on computer. Access is denied" }
+    },
+    {
+      "Name": "M-GPO-REGISTRY", "Expected": "GPO_STALE", "ExpectedDetails": "Last GPO run from the registry: no success event in the log",
+      "DNSHostName": "m-gpo-registry.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-REGISTRY,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.6"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-REGISTRY", "GpoRegistryHoursAgo": 216, "GpoRegistryStatus": 0, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-GPO-REGISTRY-OK", "Expected": "OK", "ExpectedDetails": "Last GPO run from the registry: no success event in the log",
+      "DNSHostName": "m-gpo-registry-ok.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-REGISTRY-OK,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.7"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-REGISTRY-OK", "GpoRegistryHoursAgo": 2, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {
+      "Name": "M-GPO-REGISTRY-FAIL", "Expected": "GPO_STALE", "ExpectedDetails": "GPO registry: the last run ended with status 0x54b, not a success",
+      "DNSHostName": "m-gpo-registry-fail.mock.invalid", "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=M-GPO-REGISTRY-FAIL,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true,
+      "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400,
+      "Network": { "Resolved": true, "Ips": ["10.0.1.8"], "Ping": true, "Port": true },
+      "Remote": { "Kind": "Data", "Data": { "Hostname": "M-GPO-REGISTRY-FAIL", "GpoRegistryHoursAgo": 2, "GpoRegistryStatus": 1355, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"] }, "OffsetSec": 0.4 } }
+    },
+    {"Name": "PC-010", "Expected": "OK", "ExpectedDetails": "Recurring GroupPolicy error 7320 0x5 (x96 in 24 h), policies still apply", "Note": "1.3.2, field case: 7320 0x5 every 15 min, 8004 runs between them. Not GPO_ERROR: the policies apply.", "DNSHostName": "PC-010.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-010,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.20"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-010", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 40, "Id": 8004}, {"MinutesAgo": 140, "Id": 8004}, {"MinutesAgo": 240, "Id": 8004}, {"MinutesAgo": 340, "Id": 8004}, {"MinutesAgo": 440, "Id": 8004}, {"MinutesAgo": 540, "Id": 8004}, {"MinutesAgo": 640, "Id": 8004}, {"MinutesAgo": 740, "Id": 8004}, {"MinutesAgo": 840, "Id": 8004}, {"MinutesAgo": 940, "Id": 8004}, {"MinutesAgo": 1040, "Id": 8004}, {"MinutesAgo": 1140, "Id": 8004}, {"MinutesAgo": 1240, "Id": 8004}, {"MinutesAgo": 1340, "Id": 8004}], "Events": [{"MinutesAgo": 5, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 20, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 35, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 50, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 65, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 80, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 95, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 110, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 125, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 140, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 155, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 170, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 185, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 200, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 215, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 230, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 245, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 260, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 275, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 290, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 305, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 320, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 335, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 350, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 365, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 380, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 395, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 410, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 425, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 440, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 455, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 470, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 485, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 500, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 515, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 530, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 545, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 560, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 575, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 590, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 605, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 620, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 635, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 650, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 665, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 680, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 695, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 710, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 725, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 740, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 755, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 770, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 785, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 800, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 815, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 830, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 845, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 860, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 875, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 890, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 905, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 920, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 935, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 950, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 965, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 980, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 995, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1010, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1025, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1040, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1055, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1070, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1085, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1100, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1115, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1130, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1145, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1160, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1175, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1190, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1205, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1220, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1235, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1250, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1265, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1280, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1295, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1310, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1325, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1340, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1355, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1370, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1385, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1400, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1415, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}, {"MinutesAgo": 1430, "Level": 2, "Id": 7320, "Code": "0x5", "Message": "Error: retrieved account information. Access check based on security descriptor failed 0x5"}], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "PC-011", "Expected": "GPO_STALE", "ExpectedDetails": "was empty: 7326 0x54B", "Note": "1.3.2, field case: 8004 'in 0 seconds' with 7326 is an empty run, not a success. The registry date is the empty run, so it is not used either.", "DNSHostName": "PC-011.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-011,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.21"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-011", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 30, "Id": 8004}, {"HoursAgo": 1150, "Id": 8004}], "Events": [{"MinutesAgo": 30, "Level": 2, "Id": 7326, "Code": "0x54B", "Message": "Group Policy failed to discover the Domain Controller details in 0 milliseconds"}], "GpoRegistryMinutesAgo": 30, "GpoRegistryStatus": 0, "GpoStateDc": "\\\\DC02.mock.invalid", "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "PC-012", "Expected": "OK", "ExpectedDetailsExact": "Secure channel DC: DC01.mock.invalid", "Note": "1.3.2: healthy machine, the reference for PC-010 (7320 = 0).", "DNSHostName": "PC-012.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-012,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.22"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-012", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 10, "Id": 8004}, {"MinutesAgo": 110, "Id": 8004}, {"MinutesAgo": 210, "Id": 8004}, {"MinutesAgo": 310, "Id": 8004}, {"MinutesAgo": 410, "Id": 8004}, {"MinutesAgo": 510, "Id": 8004}, {"MinutesAgo": 610, "Id": 8004}, {"MinutesAgo": 710, "Id": 8004}, {"MinutesAgo": 810, "Id": 8004}, {"MinutesAgo": 910, "Id": 8004}, {"MinutesAgo": 1010, "Id": 8004}, {"MinutesAgo": 1110, "Id": 8004}, {"MinutesAgo": 1210, "Id": 8004}, {"MinutesAgo": 1310, "Id": 8004}, {"MinutesAgo": 1410, "Id": 8004}], "Events": [{"MinutesAgo": 41, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)"}, {"MinutesAgo": 341, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)"}, {"MinutesAgo": 641, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)"}, {"MinutesAgo": 941, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)"}, {"MinutesAgo": 1241, "Level": 3, "Id": 6035, "Message": "Software Installation was unable to apply changes (deferred)"}], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "M-GPO-EMPTY-LAST", "Expected": "GPO_ERROR", "ExpectedDetails": "The last computer GPO run (8006, ", "Note": "1.3.2: 7017 with 0x54B next to 8006 makes the run empty; the last run failed.", "DNSHostName": "m-gpo-empty-last.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=M-GPO-EMPTY-LAST,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.23"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "M-GPO-EMPTY-LAST", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 30, "Id": 8006}, {"MinutesAgo": 130, "Id": 8006}], "Events": [{"MinutesAgo": 30, "Level": 2, "Id": 7017, "Code": "0x54B", "Message": "Completed Group Policy Processing with error"}], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "M-GPO-BOOT", "Expected": "OK", "ExpectedDetails": "Errors after the start 40 min ago (7326 0x54B, 7017 0x54B), a successful run followed: transient", "DNSHostName": "m-gpo-boot.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=M-GPO-BOOT,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.24"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "M-GPO-BOOT", "BootMinutes": 40, "AwakeMinutes": 40, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 10, "Id": 8004}, {"MinutesAgo": 39, "Id": 8000}], "Events": [{"MinutesAgo": 39, "Level": 2, "Id": 7326, "Code": "0x54B", "Message": "Group Policy failed to discover the Domain Controller details"}, {"MinutesAgo": 39, "Level": 2, "Id": 7017, "Code": "0x54B", "Message": "Completed Group Policy Processing with error"}], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "M-GPO-7016", "Expected": "GPO_ERROR", "ExpectedGpoErrors": "7016 x1 [0x5]", "DNSHostName": "m-gpo-7016.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=M-GPO-7016,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.25"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "M-GPO-7016", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 60, "Id": 8006}], "Events": [{"MinutesAgo": 10, "Level": 2, "Id": 7016, "Code": "0x5", "Message": "Completed Security Extension Processing in 120 milliseconds"}], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "PC-013", "Expected": "OK", "ExpectedDetails": "GroupPolicy log not readable, the event log does not answer (RPC): The RPC server is unavailable", "Note": "1.3.2: not ACCESS_ERROR: WinRM works and the registry says when the policies last applied.", "DNSHostName": "PC-013.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-013,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.26"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-013", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "LogError": "The RPC server is unavailable", "LogErrorCode": "0x80131500", "GpoRegistryMinutesAgo": 60, "GpoRegistryStatus": 0, "Events": [], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "M-NOWINRM-NOSVC", "Expected": "NO_WINRM", "ExpectedDetails": "services not readable (probably no rights or no trust)", "DNSHostName": "m-nowinrm-nosvc.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=M-NOWINRM-NOSVC,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.27"], "Ping": true, "Port": false, "PortRetried": true}, "Rpc": {"Rpc": true, "Smb": true, "Service": "", "ServiceError": "Cannot find any service with service name 'WinRM'.", "ServiceErrorId": "NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand"}},
+    {"Name": "M-KRB-PRINCIPAL-SELF", "Expected": "ACCESS_ERROR", "ExpectedDetails": "RDP confirms: IP 10.0.1.28 is the machine itself", "ExpectedConfidence": "Confirmed", "ExpectedVerifiedBy": "RDP", "DNSHostName": "m-krb-principal-self.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=M-KRB-PRINCIPAL-SELF,OU=Office1,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.0.1.28"], "Ping": true, "Port": true}, "Remote": {"Kind": "Failed", "Message": "WinRM cannot process the request. The following error with errorcode 0x80090322 occurred while using Kerberos authentication: An unknown security error occurred.", "ErrorCode": -2144108387}, "Rdp": [{"Ip": "10.0.1.28", "Subject": "CN=m-krb-principal-self.mock.invalid"}], "Ptr": ["m-krb-principal-self.mock.invalid"]},
+    {"Name": "PC-019", "Expected": "SECURE_CHANNEL_BROKEN", "ExpectedConfidence": "Unverified", "ExpectedEvidence": "машинната парола е сменена преди 4 дни (Windows я сменя сам на всеки 30 дни)", "DNSHostName": "PC-019.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-019,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 4, "LastLogonDaysAgo": 5, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.13.32"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-019", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED", "The command completed successfully"] }, "OffsetSec": 0.2}}},
+    {"Name": "PC-017", "Expected": "SECURE_CHANNEL_BROKEN", "ExpectedConfidence": "Unverified", "ExpectedEvidence": "машинната парола е сменена преди 29 дни (Windows я сменя сам на всеки 30 дни)", "DNSHostName": "PC-017.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-017,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 29, "LastLogonDaysAgo": 5, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.13.67"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-017", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1.5, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED", "The command completed successfully"] }, "OffsetSec": 0.2}}},
+    {"Name": "PC-018", "Expected": "SECURE_CHANNEL_BROKEN", "ExpectedConfidence": "Unverified", "ExpectedEvidence": "GPO минава в", "DNSHostName": "PC-018.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-018,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 26, "LastLogonDaysAgo": 5, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.13.45"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-018", "LastSuccessId": 8006, "LastSuccessHoursAgo": 0.5, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED", "The command completed successfully"] }, "OffsetSec": 0.2}}},
+    {"Name": "PC-020", "Expected": "SECURE_CHANNEL_BROKEN", "ExpectedConfidence": "Unverified", "ExpectedEvidence": "nltest 0x5, последна успешна GPO в", "DNSHostName": "PC-020.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-020,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 32, "LastLogonDaysAgo": 5, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.13.50"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-020", "LastSuccessId": 8006, "LastSuccessHoursAgo": 30, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED", "The command completed successfully"] }, "OffsetSec": 0.2}}},
+    {"Name": "PC-021", "Expected": "SECURE_CHANNEL_BROKEN", "ExpectedConfidence": "Confirmed", "ExpectedEvidence": "nltest 0x5, последна успешна GPO в", "DNSHostName": "PC-021.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-021,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 32, "LastLogonDaysAgo": 5, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.14.51"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-021", "LastSuccessId": 8006, "LastSuccessHoursAgo": 30, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 5 0x5 ERROR_ACCESS_DENIED", "The command completed successfully"] }, "OffsetSec": 0.2}}},
+    {"Name": "PC-033", "Expected": "DEAD", "ExpectedConfidence": "Confirmed", "ExpectedCleanup": true, "DNSHostName": "PC-033.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-033,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 500, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.15.1"], "Ping": false, "Port": false}},
+    {"Name": "PC-034", "Expected": "OK", "ExpectedGpoErrors": "", "DNSHostName": "PC-034.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-034,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 5, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.15.2"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-034", "BootMinutes": 7200, "AwakeMinutes": 7200, "AwakeSource": "boot", "Successes": [{"MinutesAgo": 60, "Id": 8006}], "Events": [{"MinutesAgo": 10, "Level": 2, "Id": 7001, "Code": "0x4C6", "Message": "User logon policy processing failed"}], "Nltest": {"ExitCode": 0, "Output": ["Flags: b0 HAS_IP  HAS_TIMESERV", "Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success", "The command completed successfully"]}, "OffsetSec": 0.2}}},
+    {"Name": "PC-022", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedConfidence": "Unverified", "ExpectedEvidence": "стара машинна парола (133 дни), на адреса нищо не отговаря, но влиза в домейна (последно преди 0 дни)", "DNSHostName": "PC-022.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-022,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 133, "LastLogonDaysAgo": 0, "WhenCreatedDaysAgo": 900, "Network": {"Resolved": true, "Ips": ["10.20.6.8"], "Ping": false, "Port": false}},
+    {"Name": "PC-023", "Expected": "TIME_SKEW", "ExpectedConfidence": "Likely", "ExpectedEvidence": "почти точно 1 ч", "DNSHostName": "PC-023.mock.invalid", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=PC-023,OU=Office98,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 6, "LastLogonDaysAgo": 1, "WhenCreatedDaysAgo": 400, "Network": {"Resolved": true, "Ips": ["10.20.12.24"], "Ping": true, "Port": true}, "Remote": {"Kind": "Data", "Data": {"Hostname": "PC-023", "LastSuccessId": 8006, "LastSuccessHoursAgo": 1, "Events": [], "Nltest": { "ExitCode": 0, "Output": ["Trusted DC Name \\\\DC01.mock.invalid", "Trusted DC Connection Status Status = 0 0x0 NERR_Success"] }, "OffsetSec": -3600.3}}},
+    {"Name": "PC-024", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedCleanup": false, "ExpectedKeptAction": "InUse", "DNSHostName": "PC-024.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-024,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 200, "LastLogonDaysAgo": 10, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.1"], "Ping": false, "Port": false}},
+    {"Name": "PC-025", "Expected": "NO_AD_CONTACT_OFFLINE", "ExpectedCleanup": false, "ExpectedKeptAction": "Overdue", "DNSHostName": "PC-025.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-025,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 100, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.2"], "Ping": false, "Port": false}},
+    {"Name": "PC-026", "Expected": "DEAD", "ExpectedCleanup": false, "Description": "Тестова машина - Да не се трие", "DNSHostName": "PC-026.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-026,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.3"], "Ping": false, "Port": false}},
+    {"Name": "PC-027", "Expected": "DEAD", "ExpectedCleanup": false, "Description": "Do NOT Delete!", "DNSHostName": "PC-027.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-027,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.4"], "Ping": false, "Port": false}},
+    {"Name": "PC-028", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "auto", "Description": "housekeeping printer", "DNSHostName": "PC-028.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-028,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.5"], "Ping": false, "Port": false}},
+    {"Name": "PC-029", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "Server", "DNSHostName": "PC-029.mock.invalid", "OperatingSystem": "Windows Server 2016 Standard", "DistinguishedName": "CN=PC-029,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.6"], "Ping": false, "Port": false}},
+    {"Name": "CL99PROD", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "Cluster", "Description": "Failover cluster virtual network name account", "DNSHostName": "cl99prod.mock.invalid", "OperatingSystem": "", "DistinguishedName": "CN=CL99PROD,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.7"], "Ping": false, "Port": false}},
+    {"Name": "PC-030", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "Cluster", "Spn": ["MSClusterVirtualServer/PC-030", "HOST/PC-030"], "DNSHostName": "PC-030.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-030,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.8"], "Ping": false, "Port": false}},
+    {"Name": "XX-DC-OLD", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "DcName", "DNSHostName": "xx-dc-old.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=XX-DC-OLD,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.9"], "Ping": false, "Port": false}},
+    {"Name": "PC-031", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "DcFlag", "DNSHostName": "PC-031.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-031,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "UserAccountControl": 532480, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.10"], "Ping": false, "Port": false}},
+    {"Name": "PC-032", "Expected": "DEAD", "ExpectedCleanup": true, "ExpectedSection": "RodcFlag", "DNSHostName": "PC-032.mock.invalid", "OperatingSystem": "Windows 10 Pro", "DistinguishedName": "CN=PC-032,OU=Office99,DC=mock,DC=invalid", "PrimaryGroupID": 515, "UserAccountControl": 83890176, "Enabled": true, "PasswordLastSetDaysAgo": 400, "LastLogonDaysAgo": 400, "WhenCreatedDaysAgo": 1500, "Network": {"Resolved": true, "Ips": ["10.20.5.11"], "Ping": false, "Port": false}}
+  ],
+  "DomainControllers": [
+    { "HostName": "dc01.mock.invalid", "FromHere": true, "FromDc": { "Kind": "Data", "Open": ["dc02.mock.invalid", "dc03.mock.invalid"], "BootMinutes": 720000 } },
+    { "HostName": "dc02.mock.invalid", "FromHere": true, "FromDc": { "Kind": "Failed", "Message": "Connecting to remote server dc02.mock.invalid failed: Access is denied." } },
+    { "HostName": "dc03.mock.invalid", "FromHere": false, "FromDc": { "Kind": "Data", "Open": ["dc01.mock.invalid"], "Closed": ["dc02.mock.invalid"], "BootMinutes": 7200 } }
+  ]
+}

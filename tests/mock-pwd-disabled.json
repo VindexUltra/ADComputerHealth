@@ -1,0 +1,205 @@
+{
+  "description": "2.0.0: machine password changes disabled (DisablePasswordChange 1 and a GPO). Made-up names and addresses.",
+  "MachinePassword": {
+    "MaximumPasswordAge": 30,
+    "DisablePasswordChange": 1,
+    "Gpos": [
+      {
+        "Gpo": "{99999999-0000-0000-0000-000000000001}",
+        "Disabled": true
+      }
+    ]
+  },
+  "computers": [
+    {
+      "Name": "P-OLDPWD-OK",
+      "Expected": "OK",
+      "DNSHostName": "p-oldpwd-ok.mock.invalid",
+      "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=P-OLDPWD-OK,OU=Office96,DC=mock,DC=invalid",
+      "PrimaryGroupID": 515,
+      "Enabled": true,
+      "PasswordLastSetDaysAgo": 400,
+      "LastLogonDaysAgo": 3,
+      "WhenCreatedDaysAgo": 900,
+      "Network": {
+        "Resolved": true,
+        "Ips": [
+          "10.96.0.1"
+        ],
+        "Ping": true,
+        "Port": true
+      },
+      "ExpectedCleanup": false,
+      "Remote": {
+        "Kind": "Data",
+        "Data": {
+          "Hostname": "P-OLDPWD-OK",
+          "GpoDc": "\\DC01.mock.invalid",
+          "BootMinutes": 144000,
+          "LastSuccessId": 8006,
+          "LastSuccessHoursAgo": 1,
+          "Events": [],
+          "Nltest": {
+            "ExitCode": 0,
+            "Output": [
+              "Flags: b0 HAS_IP  HAS_TIMESERV",
+              "Trusted DC Name \\\\DC01.mock.invalid",
+              "Trusted DC Connection Status Status = 0 0x0 NERR_Success",
+              "The command completed successfully"
+            ]
+          },
+          "OffsetSec": 0.4
+        }
+      }
+    },
+    {
+      "Name": "P-OLDPWD-RECENT",
+      "Expected": "OFFLINE",
+      "DNSHostName": "p-oldpwd-recent.mock.invalid",
+      "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=P-OLDPWD-RECENT,OU=Office96,DC=mock,DC=invalid",
+      "PrimaryGroupID": 515,
+      "Enabled": true,
+      "PasswordLastSetDaysAgo": 400,
+      "LastLogonDaysAgo": 20,
+      "WhenCreatedDaysAgo": 900,
+      "Network": {
+        "Resolved": true,
+        "Ips": [
+          "10.96.0.2"
+        ],
+        "Ping": false,
+        "Port": false
+      },
+      "ExpectedCleanup": false
+    },
+    {
+      "Name": "P-LOGON-60",
+      "Expected": "NO_AD_CONTACT_OFFLINE",
+      "DNSHostName": "p-logon-60.mock.invalid",
+      "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=P-LOGON-60,OU=Office96,DC=mock,DC=invalid",
+      "PrimaryGroupID": 515,
+      "Enabled": true,
+      "PasswordLastSetDaysAgo": 10,
+      "LastLogonDaysAgo": 60,
+      "WhenCreatedDaysAgo": 900,
+      "Network": {
+        "Resolved": true,
+        "Ips": [
+          "10.96.0.3"
+        ],
+        "Ping": false,
+        "Port": false
+      },
+      "ExpectedCleanup": false
+    },
+    {
+      "Name": "P-LOGON-120",
+      "Expected": "NO_AD_CONTACT_OFFLINE",
+      "DNSHostName": "p-logon-120.mock.invalid",
+      "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=P-LOGON-120,OU=Office96,DC=mock,DC=invalid",
+      "PrimaryGroupID": 515,
+      "Enabled": true,
+      "PasswordLastSetDaysAgo": 5,
+      "LastLogonDaysAgo": 120,
+      "WhenCreatedDaysAgo": 900,
+      "Network": {
+        "Resolved": true,
+        "Ips": [
+          "10.96.0.4"
+        ],
+        "Ping": false,
+        "Port": false
+      },
+      "ExpectedCleanup": true
+    },
+    {
+      "Name": "P-DEAD",
+      "Expected": "DEAD",
+      "DNSHostName": "p-dead.mock.invalid",
+      "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=P-DEAD,OU=Office96,DC=mock,DC=invalid",
+      "PrimaryGroupID": 515,
+      "Enabled": true,
+      "PasswordLastSetDaysAgo": 5,
+      "LastLogonDaysAgo": 200,
+      "WhenCreatedDaysAgo": 900,
+      "Network": {
+        "Resolved": true,
+        "Ips": [
+          "10.96.0.5"
+        ],
+        "Ping": false,
+        "Port": false
+      },
+      "ExpectedCleanup": true
+    },
+    {
+      "Name": "P-LOGON-60-TRUST",
+      "Expected": "NO_AD_CONTACT_UNVERIFIED",
+      "DNSHostName": "p-logon-60-trust.mock.invalid",
+      "OperatingSystem": "Windows 11 Pro",
+      "DistinguishedName": "CN=P-LOGON-60-TRUST,OU=Office96,DC=mock,DC=invalid",
+      "PrimaryGroupID": 515,
+      "Enabled": true,
+      "PasswordLastSetDaysAgo": 10,
+      "LastLogonDaysAgo": 60,
+      "WhenCreatedDaysAgo": 900,
+      "Network": {
+        "Resolved": true,
+        "Ips": [
+          "10.96.0.6"
+        ],
+        "Ping": true,
+        "Port": true
+      },
+      "ExpectedCleanup": false,
+      "Ptr": [
+        "p-logon-60-trust.mock.invalid"
+      ],
+      "Remote": {
+        "Kind": "Failed",
+        "Message": "The trust relationship between this workstation and the primary domain failed."
+      }
+    }
+  ],
+  "DomainControllers": [
+    {
+      "HostName": "dc01.mock.invalid",
+      "FromHere": true,
+      "FromDc": {
+        "Kind": "Data",
+        "Open": [
+          "dc02.mock.invalid",
+          "dc03.mock.invalid"
+        ],
+        "BootMinutes": 720000
+      }
+    },
+    {
+      "HostName": "dc02.mock.invalid",
+      "FromHere": true,
+      "FromDc": {
+        "Kind": "Failed",
+        "Message": "Connecting to remote server dc02.mock.invalid failed: Access is denied."
+      }
+    },
+    {
+      "HostName": "dc03.mock.invalid",
+      "FromHere": false,
+      "FromDc": {
+        "Kind": "Data",
+        "Open": [
+          "dc01.mock.invalid"
+        ],
+        "Closed": [
+          "dc02.mock.invalid"
+        ],
+        "BootMinutes": 7200
+      }
+    }
+  ]
+}
